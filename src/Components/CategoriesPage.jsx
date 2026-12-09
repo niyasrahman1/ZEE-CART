@@ -1,13 +1,23 @@
-import React from 'react'
+import React, { useState } from 'react'
 import ProductCard from './ProductCard'
 
 
 
 function CategoriesPage({ title, description, products, searchText = "" }) {
 
+    const [sortBy, setSortBy] = useState("");
+
     const filteredProducts = products.filter((product) =>
         (product.title || "").toLowerCase().includes((searchText || "").toLowerCase())
     );
+
+    const sortedProducts = [...filteredProducts].sort((a, b) => {
+        if (sortBy === "price-low") return Number(a.price) - Number(b.price);
+        if (sortBy === "price-high") return Number(b.price) - Number(a.price);
+        if (sortBy === "rating") return Number(b.rating || 0) - Number(a.rating || 0);
+        if (sortBy === "name") return (a.title || "").localeCompare(b.title || "");
+        return 0;
+    });
 
     return (
         <>
@@ -42,9 +52,18 @@ function CategoriesPage({ title, description, products, searchText = "" }) {
                             {filteredProducts.length} Products
                         </span>
 
-                        <button className="sort-button">
-                            Sort By ▾
-                        </button>
+                        <select
+                            className="sort-button"
+                            value={sortBy}
+                            onChange={(e) => setSortBy(e.target.value)}
+                            aria-label="Sort products"
+                        >
+                            <option value="">Sort By</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Rating: High to Low</option>
+                            <option value="name">Name: A to Z</option>
+                        </select>
 
                     </div>
 
@@ -53,7 +72,7 @@ function CategoriesPage({ title, description, products, searchText = "" }) {
 
                     <div className="category-products-grid">
 
-                        {filteredProducts.map((product) => (
+                        {sortedProducts.map((product) => (
 
                             <ProductCard
                                 key={product.id}

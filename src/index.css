@@ -4194,6 +4194,22 @@ ul {
   color: #ffffff;
 }
 
+.logout-button {
+  margin-top: 24px;
+  padding: 11px 29px;
+  border: 0;
+  border-radius: 9px;
+  color: white;
+  font-weight: 600;
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.logout-button:hover {
+  transform: translateY(-2px);
+}
+
 
 /* =========================
    RESPONSIVE
@@ -4509,4 +4525,57 @@ ul {
 
 .navbar-search input::placeholder {
   color: rgba(255, 255, 255, 0.6);
+}
+
+/* =========================
+   MOBILE NAV SEARCH
+========================= */
+.mobile-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: 5px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.05);
+}
+
+.mobile-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 14px;
+}
+
+.mobile-search input::placeholder {
+  color: #9facbe;
+}
+
+.mobile-search span {
+  font-size: 18px;
+}
+
+.sort-button {
+  cursor: pointer;
+  outline: none;
+}
+
+.sort-button option {
+  background: #111827;
+  color: white;
+}
+
+@media (max-width: 450px) {
+  .products-top-bar {
+    gap: 10px;
+  }
+
+  .sort-button {
+    max-width: 180px;
+    padding: 9px 12px;
+  }
 }

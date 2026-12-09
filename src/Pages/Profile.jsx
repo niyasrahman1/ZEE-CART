@@ -1,15 +1,10 @@
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 
 function Profile() {
-  const [user, setUser] = useState(null);
-
-  useEffect(() => {
+  const [user] = useState(() => {
     const loggedInUser = localStorage.getItem("loggedInUser");
-
-    if (loggedInUser) {
-      setUser(JSON.parse(loggedInUser));
-    }
-  }, []);
+    return loggedInUser ? JSON.parse(loggedInUser) : null;
+  });
 
   if (!user) {
     return (
@@ -45,6 +40,16 @@ function Profile() {
           </div>
 
         </div>
+
+        <button
+          className="logout-button"
+          onClick={() => {
+            localStorage.removeItem("loggedInUser");
+            window.location.href = "/";
+          }}
+        >
+          Log Out
+        </button>
 
       </div>
     </div>

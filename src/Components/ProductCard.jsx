@@ -11,88 +11,93 @@ function ProductCard({ product }) {
 
   const handleAddToCart = async () => {
 
-  const loggedInUser = localStorage.getItem("loggedInUser");
+    const loggedInUser = localStorage.getItem("loggedInUser");
 
-  if (!loggedInUser) {
-    toast.info("Please login first");
-    return;
-  }
-
-  const user = JSON.parse(loggedInUser);
-
-  try {
-
-    // Get user
-    const response = await fetch(
-      `https://ecommerce-server-ugba.onrender.com/users/${user.id}`
-    );
-
-    const currentUser = await response.json();
-
-    // Get cart
-    let cart = currentUser.cart || [];
-
-    // Check product
-    const existingProduct = cart.find(
-      (item) => item.id == product.id
-    );
-
-    if (existingProduct) {
-
-      // Already exists → increase quantity
-      existingProduct.quantity =
-        existingProduct.quantity + 1;
-
-    } else {
-
-      // New product → add to cart
-      cart.push({
-        ...product,
-        quantity: 1
-      });
-
+    if (!loggedInUser) {
+      toast.info("Please login first");
+      return;
     }
 
-    // Update JSON Server
-    const updateResponse = await fetch(
-      `https://ecommerce-server-ugba.onrender.com/users/${user.id}`,
-      {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          cart: cart
-        })
+    const user = JSON.parse(loggedInUser);
+
+    try {
+
+      // Get user
+      const response = await fetch(
+        `https://ecommerce-server-ugba.onrender.com/users/${user.id}`
+      );
+
+      const currentUser = await response.json();
+
+      // Get cart
+      let cart = currentUser.cart || [];
+
+      // Check product
+      const existingProduct = cart.find(
+        (item) => item.id == product.id
+      );
+
+      if (existingProduct) {
+
+        // Already exists → increase quantity
+        existingProduct.quantity =
+          existingProduct.quantity + 1;
+
+      } else {
+
+        // New product → add to cart
+        cart.push({
+          ...product,
+          quantity: 1
+        });
+
       }
-    );
 
-    if (!updateResponse.ok) {
-      throw new Error("Cart update failed");
+      // Update JSON Server
+      const updateResponse = await fetch(
+        `https://ecommerce-server-ugba.onrender.com/users/${user.id}`,
+
+
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            cart: cart
+          })
+        }
+
+      );
+
+      if (!updateResponse.ok) {
+        throw new Error("Cart update failed");
+      }
+
+      // Get updated user
+      const updatedUser = await updateResponse.json();
+
+      setCartMessage("Added to cart!");
+
+      setTimeout(() => {
+        setCartMessage("");
+      }, 1000);
+
+      // Update localStorage
+      localStorage.setItem(
+        "loggedInUser",
+        JSON.stringify(updatedUser)
+      );
+
+
+
+    } catch (error) {
+
+      console.log(error);
+      setCartMessage("Something went wrong");
+
     }
-
-    // Get updated user
-    const updatedUser = await updateResponse.json();
-
-    // Update localStorage
-    localStorage.setItem(
-      "loggedInUser",
-      JSON.stringify(updatedUser)
-    );
-
-    setCartMessage("Added to cart!");
-
-    setTimeout(() => {
-      setCartMessage("");
-    }, 2000);
-
-  } catch (error) {
-
-    console.log(error);
-    setCartMessage("Something went wrong");
-
-  }
-};
+  };
 
   return (
     <>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Link } from "react-router-dom";
 
 
@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 function Navbar({ searchText, setSearchText }) {
 
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [isLoggedIn] = useState(() => Boolean(localStorage.getItem("loggedInUser")));
 
 
 
@@ -197,9 +198,11 @@ function Navbar({ searchText, setSearchText }) {
 
             {/* Login */}
 
-            <Link to="/login" className="login-button">
-              Login
-            </Link>
+            {!isLoggedIn && (
+              <Link to="/login" className="login-button">
+                Login
+              </Link>
+            )}
 
           </div>
 
@@ -221,6 +224,16 @@ function Navbar({ searchText, setSearchText }) {
         {mobileMenu && (
 
           <div className="mobile-nav">
+
+            <div className="mobile-search">
+              <input
+                type="text"
+                placeholder="Search products..."
+                value={searchText}
+                onChange={(e) => setSearchText(e.target.value)}
+              />
+              <span>🔍</span>
+            </div>
 
             <Link
               to="/"
@@ -272,11 +285,27 @@ function Navbar({ searchText, setSearchText }) {
             </Link>
 
             <Link
-              to="/login"
+              to="/orders"
               onClick={() => setMobileMenu(false)}
             >
-              Login
+              Orders
             </Link>
+
+            <Link
+              to="/profile"
+              onClick={() => setMobileMenu(false)}
+            >
+              Profile
+            </Link>
+
+            {!isLoggedIn && (
+              <Link
+                to="/login"
+                onClick={() => setMobileMenu(false)}
+              >
+                Login
+              </Link>
+            )}
 
           </div>
 
