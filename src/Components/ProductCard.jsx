@@ -1,7 +1,6 @@
-import React from 'react'
-import { Link } from "react-router-dom";
-import { useState } from "react";
-import { toast } from 'react-toastify';
+import React, { useState } from "react";
+import { toast } from "react-toastify";
+import { FiHeart, FiShoppingBag, FiStar } from "react-icons/fi";
 
 
 
@@ -111,8 +110,8 @@ function ProductCard({ product }) {
             {product.badge}
           </span>
 
-          <button className="wishlist-btn">
-            ♡
+          <button className="wishlist-btn" type="button" aria-label="Wishlist">
+            <FiHeart size={18} />
           </button>
 
           <img
@@ -129,7 +128,11 @@ function ProductCard({ product }) {
         <div className="product-rating">
 
           <span className="stars">
-            ★★★★★
+            <FiStar size={14} fill="currentColor" />
+            <FiStar size={14} fill="currentColor" />
+            <FiStar size={14} fill="currentColor" />
+            <FiStar size={14} fill="currentColor" />
+            <FiStar size={14} fill="currentColor" />
           </span>
 
           <span>
@@ -171,14 +174,9 @@ function ProductCard({ product }) {
 
         {/* Add Cart */}
 
-        <button className="add-cart-btn" onClick={handleAddToCart}>
-
-
-
-          <span>🛒</span>
-
-          Add to Cart
-
+        <button className="add-cart-btn" type="button" onClick={handleAddToCart}>
+          <FiShoppingBag size={16} />
+          <span>Add to Cart</span>
         </button>
         {cartMessage && (
           <p className="cart-message">

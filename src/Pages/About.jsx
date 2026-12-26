@@ -1,24 +1,25 @@
 import React from 'react'
+import { FiTarget, FiZap, FiHeart, FiShoppingBag } from "react-icons/fi";
 
 function About() {
   const values = [
     {
       id: 1,
-      icon: "🎯",
+      icon: <FiTarget size={26} />,
       title: "Our Mission",
       description:
         "To make quality products easily accessible while providing a simple and enjoyable shopping experience."
     },
     {
       id: 2,
-      icon: "💡",
+      icon: <FiZap size={26} />,
       title: "Our Vision",
       description:
         "To build a trusted online shopping platform where customers can discover products they love."
     },
     {
       id: 3,
-      icon: "🤝",
+      icon: <FiHeart size={26} />,
       title: "Our Values",
       description:
         "Customer satisfaction, quality products, transparency and continuous improvement are at the heart of ZEE CART."
@@ -82,7 +83,7 @@ function About() {
         <div className="about-intro-card glass">
 
           <div className="about-big-icon">
-            🛍️
+            <FiShoppingBag size={42} />
           </div>
 
           <h3>

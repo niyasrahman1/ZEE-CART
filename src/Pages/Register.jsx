@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { FiShoppingBag, FiArrowLeft } from "react-icons/fi";
+import { apiFetch } from "../api";
 
 function Register() {
 
@@ -21,55 +23,15 @@ function Register() {
     }
 
     try {
-
-      // Check existing users
-      const response = await fetch(
-        "https://ecommerce-server-ugba.onrender.com/users"
-      );
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch users");
-      }
-
-      const users = await response.json();
-
-      const existingUser = users.find(
-        (user) =>
-          user.email === email.trim() ||
-          user.phone === phone.trim()
-      );
-
-      if (existingUser) {
-        toast.error("Email or phone already registered");
-        return;
-      }
-
-      // Create new user
-      const newUser = {
-        name: name.trim(),
-        email: email.trim(),
-        phone: phone.trim(),
-        password: password,
-        cart: [],
-        orders: []
-      };
-
-      const createResponse = await fetch(
-        "https://ecommerce-server-ugba.onrender.com/users",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(newUser)
-        }
-      );
-
-      if (!createResponse.ok) {
-        throw new Error("Failed to create account");
-      }
-
-      await createResponse.json();
+      await apiFetch("/auth/register", {
+        method: "POST",
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          password,
+        }),
+      });
 
       toast.success("Account created successfully");
 
@@ -78,13 +40,8 @@ function Register() {
       }, 1500);
 
     } catch (error) {
-
       console.log(error);
-
-      toast.error(
-        "Something went wrong. Please try again."
-      );
-
+      toast.error(error.message || "Something went wrong. Please try again.");
     }
   };
 
@@ -115,7 +72,7 @@ function Register() {
           <div className="login-feature">
 
             <div className="login-feature-icon">
-              🛍️
+              <FiShoppingBag size={22} />
             </div>
 
             <div>
@@ -257,7 +214,8 @@ function Register() {
             to="/"
             className="back-home"
           >
-            ← Back to Home
+            <FiArrowLeft size={16} style={{ verticalAlign: "middle", marginRight: 6 }} />
+            Back to Home
           </Link>
 
         </div>

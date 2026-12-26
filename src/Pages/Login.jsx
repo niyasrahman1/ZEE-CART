@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import { Link } from "react-router-dom";
 import { toast } from 'react-toastify';
+import { FiShoppingBag, FiArrowLeft } from "react-icons/fi";
+import { apiFetch } from "../api";
 
 
 function Login() {
@@ -21,36 +23,16 @@ function Login() {
     }
 
     try {
-      const response = await fetch("https://ecommerce-server-ugba.onrender.com/users");
+      const data = await apiFetch("/auth/login", {
+        method: "POST",
+        body: JSON.stringify({
+          identifier: loginValue.trim(),
+          password,
+        }),
+      });
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch users");
-      }
-
-      const users = await response.json();
-
-      const user = users.find(
-        (item) =>
-          (item.email === loginValue.trim() ||
-            item.phone === loginValue.trim()) &&
-          item.password === password
-      );
-
-      // Wrong email/phone/password
-      if (!user) {
-        setLoginError("Invalid email/phone or password");
-        return;
-      }
-
-      // Successful login
-      console.log("Login successful:", user);
-
-      localStorage.setItem(
-        "loggedInUser",
-        JSON.stringify(user)
-      );
-
-
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("loggedInUser", JSON.stringify(data.user));
 
       toast.success("Login successful");
 
@@ -62,7 +44,7 @@ function Login() {
       console.log(error);
 
       setLoginError(
-        "Something went wrong. Please try again."
+        error.message || "Something went wrong. Please try again."
       );
     }
   };
@@ -94,7 +76,7 @@ function Login() {
             <div className="login-feature">
 
               <div className="login-feature-icon">
-                🛍️
+                <FiShoppingBag size={22} />
               </div>
 
               <div>
@@ -282,7 +264,8 @@ function Login() {
               to="/"
               className="back-home"
             >
-              ← Back to Home
+              <FiArrowLeft size={16} style={{ verticalAlign: "middle", marginRight: 6 }} />
+              Back to Home
             </Link>
 
           </div>

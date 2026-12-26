@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from "react-router-dom";
+import { FiMonitor, FiBookOpen, FiShoppingBag, FiHome, FiArrowRight } from "react-icons/fi";
 
 function Categories() {
 
@@ -8,7 +9,7 @@ function Categories() {
       id: 1,
       name: "Electronics",
       description: "Mobiles, laptops, headphones and more",
-      icon: "💻",
+      icon: <FiMonitor size={30} />,
       path: "/electronics",
       className: "electronics-category"
     },
@@ -16,7 +17,7 @@ function Categories() {
       id: 2,
       name: "Books",
       description: "Fiction, self-help, programming and more",
-      icon: "📚",
+      icon: <FiBookOpen size={30} />,
       path: "/books",
       className: "books-category"
     },
@@ -24,7 +25,7 @@ function Categories() {
       id: 3,
       name: "Clothes",
       description: "Fashion for men and women",
-      icon: "👕",
+      icon: <FiShoppingBag size={30} />,
       path: "/clothes",
       className: "clothes-category"
     },
@@ -32,7 +33,7 @@ function Categories() {
       id: 4,
       name: "Home Appliances",
       description: "Make your home smarter and easier",
-      icon: "🏠",
+      icon: <FiHome size={30} />,
       path: "/appliances",
       className: "appliances-category"
     }
@@ -95,7 +96,7 @@ function Categories() {
 
 
               <div className="category-arrow">
-                →
+                <FiArrowRight size={20} />
               </div>
 
             </Link>
