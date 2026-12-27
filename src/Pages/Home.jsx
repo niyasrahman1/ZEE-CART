@@ -13,7 +13,7 @@ function Home({ searchText }) {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    fetch("https://ecommerce-server-ugba.onrender.com/products")
+    fetch("https://zee-cart.onrender.com/api/products")
       .then((response) => response.json())
       .then((data) => {
         setProducts(data);

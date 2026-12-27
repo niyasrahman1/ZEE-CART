@@ -23,7 +23,7 @@ function Orders() {
       try {
 
         const response = await fetch(
-          `https://ecommerce-server-ugba.onrender.com/users/${user.id}`
+          `https://zee-cart.onrender.com/api/users/${user.id}`
         );
 
         if (!response.ok) {

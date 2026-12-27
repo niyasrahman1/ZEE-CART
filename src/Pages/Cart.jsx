@@ -26,7 +26,7 @@ function Cart() {
       try {
 
         const response = await fetch(
-          `https://ecommerce-server-ugba.onrender.com/users/${user.id}`
+          `https://zee-cart.onrender.com/api/users/${user.id}`
         );
 
         if (!response.ok) {
@@ -76,7 +76,7 @@ function Cart() {
     try {
 
       const response = await fetch(
-        `https://ecommerce-server-ugba.onrender.com/users/${user.id}`,
+        `https://zee-cart.onrender.com/api/users/${user.id}`,
         {
           method: "PATCH",
           headers: {
@@ -133,7 +133,7 @@ function Cart() {
     try {
 
       const response = await fetch(
-        `https://ecommerce-server-ugba.onrender.com/users/${user.id}`,
+        `https://zee-cart.onrender.com/api/users/${user.id}`,
         {
           method: "PATCH",
           headers: {
@@ -185,7 +185,7 @@ function Cart() {
     try {
 
       const response = await fetch(
-        `https://ecommerce-server-ugba.onrender.com/users/${user.id}`,
+        `https://zee-cart.onrender.com/api/users/${user.id}`,
         {
           method: "PATCH",
           headers: {
@@ -254,7 +254,7 @@ function Cart() {
       ];
 
       const response = await fetch(
-        `https://ecommerce-server-ugba.onrender.com/users/${user.id}`,
+        `https://zee-cart.onrender.com/api/users/${user.id}`,
         {
           method: "PATCH",
           headers: {

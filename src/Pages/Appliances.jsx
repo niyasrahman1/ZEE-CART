@@ -7,7 +7,7 @@ function Appliances({ searchText }) {
   const [products, setProducts] = useState([])
 
   useEffect(() => {
-    fetch("https://ecommerce-server-ugba.onrender.com/products?category=appliances")
+    fetch("https://zee-cart.onrender.com/api/products?category=appliances")
       .then((response) => response.json())
       .then((data) => {
         setProducts(data);

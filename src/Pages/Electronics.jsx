@@ -7,7 +7,7 @@ function Electronics({ searchText }) {
   const [products, setProducts] = useState([])
 
   useEffect(() => {
-    fetch("https://ecommerce-server-ugba.onrender.com/products?category=electronics")
+    fetch("https://zee-cart.onrender.com/api/products?category=electronics")
       .then((response) => response.json())
       .then((data) => {
         setProducts(data);

@@ -23,7 +23,7 @@ function ProductCard({ product }) {
 
       // Get user
       const response = await fetch(
-        `https://ecommerce-server-ugba.onrender.com/users/${user.id}`
+        `https://zee-cart.onrender.com/api/users/${user.id}`
       );
 
       const currentUser = await response.json();
@@ -54,7 +54,7 @@ function ProductCard({ product }) {
 
       // Update JSON Server
       const updateResponse = await fetch(
-        `https://ecommerce-server-ugba.onrender.com/users/${user.id}`,
+        `https://zee-cart.onrender.com/api/users/${user.id}`,
 
 
         {

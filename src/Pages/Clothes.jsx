@@ -9,7 +9,7 @@ function Clothes({ searchText }) {
 
  
  useEffect(() => {
-     fetch('https://ecommerce-server-ugba.onrender.com/products?category=clothes')
+     fetch('https://zee-cart.onrender.com/api/products?category=clothes')
        .then((response) => response.json())
        .then((data) => {
          setProducts(data);
